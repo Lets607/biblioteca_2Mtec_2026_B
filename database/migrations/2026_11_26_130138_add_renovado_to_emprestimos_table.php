@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('EMPRESTIMOS', function (Blueprint $table) {
+            $table->date('EMPDTLIMITE')->nullable()->after('EMPDTEMPR');
             $table->boolean('renovado')->default(false)->after('EMPDTDEVOL'); //Adiconado a coluna renovado
         });
     }
@@ -21,8 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('EMPRESTIMOS', function (Blueprint $table) {
-            $table->dropColumn('renovado'); //remove a coluna se necessario
+      Schema::table('EMPRESTIMOS', function (Blueprint $table) {
+            $table->dropColumn(['EMPDTLIMITE', 'renovado']);
         });
     }
 };
