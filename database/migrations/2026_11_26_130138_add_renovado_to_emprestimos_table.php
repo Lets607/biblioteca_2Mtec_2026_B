@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('EMPRESTIMOS', function (Blueprint $table) {
             $table->date('EMPDTLIMITE')->nullable()->after('EMPDTEMPR');
-            $table->boolean('renovado')->default(false)->after('EMPDTDEVOL'); //Adiconado a coluna renovado
+            $table->integer('vezes_renovado')->default(0)->after('EMPDTDEVOL');
         });
     }
 

@@ -20,20 +20,21 @@ class EmprestimoController extends Controller
 
     
     $hoje = Carbon::now()->startOfDay();
-    $dataLimite = Carbon::parse($emprestimo->EMPDTPR)->startOfDay();
+    $dataLimite = Carbon::parse($emprestimo->EMPDTLIMITE)->startOfDay();
 
     if ($hoje->gt($dataLimite)) {
         return redirect()->back()->with('error', 'Renovação disponível apenas para empréstimos em dia.');
     }
 
-    
+    //essa parte(if inteiro) abaixo faz com que capte se o usuario clicou 2x tenatndo burlar o sistema
     if ($emprestimo->vezes_renovado >= 1) { 
         return redirect()->back()->with('error', 'Segunda tentativa de renovação do mesmo empréstimo é bloqueada.');
     }
 
     
-    $emprestimo->EMPDTPR = Carbon::parse($emprestimo->EMPDTPR)->addDays(7); //Adicionado um prazo extra
-    $emprestimo->save();
+   $emprestimo->EMPDTLIMITE = Carbon::parse($emprestimo->EMPDTLIMITE)->addDays(7);
+$emprestimo->vezes_renovado += 1; 
+$emprestimo->save();
 
     return redirect()->route('emprestimos.index')->with('success', 'Empréstimo renovado com sucesso!');
 } 
