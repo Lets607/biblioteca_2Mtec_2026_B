@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Reserva;
 use App\Models\Emprestimo; //IMPLEMENTAR LOGICA NO MODELS EMPRESTIMO
 use Carbon\Carbon; //Framework que manipula data e hora
 
