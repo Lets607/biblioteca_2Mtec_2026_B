@@ -16,7 +16,7 @@ class Reserva extends Model
     protected $primaryKey = 'RSVCODIGO';
 
     // Desativa os timestamps (created_at e updated_at) caso a tabela não os tenha
-    public $timestamps = false; 
+    public $timestamps = false;
 
     // Campos permitidos para salvamento em massa
     protected $fillable = [
