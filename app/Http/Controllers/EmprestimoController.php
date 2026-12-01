@@ -33,6 +33,9 @@ class EmprestimoController extends Controller
         return redirect()->back()->with('error', 'Segunda tentativa de renovação do mesmo empréstimo é bloqueada.');
     }
 
+    $temFilaDeEspera = Reserva::where('RSVLIVRO', $emprestimo->EMPLIVRO)
+        ->where('status', 'pendente')
+        ->exists();
     
    $emprestimo->EMPDTLIMITE = Carbon::parse($emprestimo->EMPDTLIMITE)->addDays(7);
 $emprestimo->vezes_renovado += 1; 

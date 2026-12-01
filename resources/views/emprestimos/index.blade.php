@@ -7,6 +7,12 @@
         <td>{{ \Carbon\Carbon::parse($emprestimo->EMPDTLIMITE)->format('d/m/Y') }}</td>
         
         <td>
+
+        @php
+               
+                $temFila = \App\Models\Reserva::where('RSVLIVRO', $emprestimo->EMPLIVRO)->where('status', 'pendente')->exists();
+            @endphp
+
             {{-- Validação agrupada: Ativo + Em dia + Menos de 1 renovação --}}
             @if(is_null($emprestimo->EMPDTDEVOL) && \Carbon\Carbon::now()->startOfDay()->lte(\Carbon\Carbon::parse($emprestimo->EMPDTLIMITE)->startOfDay()) && $emprestimo->vezes_renovado < 1)
                 
