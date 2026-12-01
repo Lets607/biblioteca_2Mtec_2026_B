@@ -8,6 +8,7 @@ use Carbon\Carbon; //Framework que manipula data e hora
 
 class EmprestimoController extends Controller
 {
+    //VERIFICAR SE LIMITA UMA RENOVAÇÃO POR EMPRESTIMO
     //IMPLEMENTAR A LÓGICA DO CONTROLLER E NO ROUTE ADICIONAR A ROTA 
    public function renovar($id)
 {
