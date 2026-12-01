@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Model representando a tabela de reservas e filas de espera.
+ */
 class Reserva extends Model
 {
     use HasFactory;

@@ -6,10 +6,14 @@ use App\Models\Emprestimo;
 use App\Models\Reserva; // IMPLEMENTAR LOGICA NO MODELS EMPRESTIMO
 use Carbon\Carbon; // Framework que manipula data e hora
 
+/**
+ * Controller responsável pela gestão de empréstimos.
+ */
 class EmprestimoController extends Controller
 {
-    // VERIFICAR SE LIMITA UMA RENOVAÇÃO POR EMPRESTIMO
-    // IMPLEMENTAR A LÓGICA DO CONTROLLER E NO ROUTE ADICIONAR A ROTA
+    /**
+     * Realiza a renovação de um empréstimo ativo.
+     */
     public function renovar($id)
     {
         $emprestimo = Emprestimo::findOrFail($id);
