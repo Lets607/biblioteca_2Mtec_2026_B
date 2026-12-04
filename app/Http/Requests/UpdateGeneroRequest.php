@@ -28,7 +28,7 @@ class UpdateGeneroRequest extends FormRequest
                 'string',
                 'min:3',
                 'max:30',
-                
+
                 Rule::unique('GENEROS', 'GNRNOME')->ignore($this->route('genero'), 'GNRCODIGO'),
             ],
         ];
@@ -38,10 +38,10 @@ class UpdateGeneroRequest extends FormRequest
     {
         return [
             'GNRNOME.required' => 'O campo :attribute é obrigatório.',
-            'GNRNOME.string'   => 'O campo :attribute deve ser um texto válido.',
-            'GNRNOME.min'      => 'O campo :attribute deve ter no mínimo :min caracteres.',
-            'GNRNOME.max'      => 'O campo :attribute deve ter no máximo :max caracteres.',
-            'GNRNOME.unique'   => 'Já existe um registro cadastrado com este :attribute.',
+            'GNRNOME.string' => 'O campo :attribute deve ser um texto válido.',
+            'GNRNOME.min' => 'O campo :attribute deve ter no mínimo :min caracteres.',
+            'GNRNOME.max' => 'O campo :attribute deve ter no máximo :max caracteres.',
+            'GNRNOME.unique' => 'Já existe um registro cadastrado com este :attribute.',
         ];
     }
 

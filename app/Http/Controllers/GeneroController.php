@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Genero;
-use Illuminate\Http\Request;
 use App\Http\Requests\StoreGeneroRequest;
 use App\Http\Requests\UpdateGeneroRequest;
-
+use App\Models\Genero;
 
 /**
  * Controlador responsável pelo gerenciamento de gêneros.
@@ -34,7 +32,6 @@ class GeneroController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-
 
     /**
      * Display the specified resource.
@@ -68,10 +65,9 @@ class GeneroController extends Controller
             ->with('success', 'Gênero excluído com sucesso.');
     }
 
-
     public function store(StoreGeneroRequest $request)
     {
-        
+
         $dados = $request->validated();
 
         Genero::create($dados);
@@ -90,10 +86,3 @@ class GeneroController extends Controller
             ->with('success', 'Gênero atualizado com sucesso!');
     }
 }
-
-
-
-
-
-
-

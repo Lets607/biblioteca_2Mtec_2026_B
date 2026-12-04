@@ -3,12 +3,11 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
 
 class GeneroValidationTest extends TestCase
 {
-   use RefreshDatabase;
+    use RefreshDatabase;
 
     public function test_genero_nome_is_required()
     {
