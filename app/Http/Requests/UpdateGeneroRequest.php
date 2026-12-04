@@ -5,7 +5,6 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-
 /**
  * Validação para atualização de um gênero existente.
  */
@@ -38,7 +37,6 @@ class UpdateGeneroRequest extends FormRequest
         ];
     }
 
-
     /**
      * Retorna as mensagens personalizadas de erro de validação.
      */
@@ -52,7 +50,6 @@ class UpdateGeneroRequest extends FormRequest
             'GNRNOME.unique' => 'Já existe um registro cadastrado com este :attribute.',
         ];
     }
-
 
     /**
      * Retorna os nomes amigáveis dos atributos para as mensagens de erro.

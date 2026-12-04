@@ -24,7 +24,6 @@ class GeneroValidationTest extends TestCase
         $response->assertSessionHasErrors('GNRNOME');
     }
 
-
     /**
      * Verifica se o campo GNRNOME exige o mínimo de caracteres.
      */

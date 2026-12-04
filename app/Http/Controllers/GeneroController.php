@@ -49,7 +49,9 @@ class GeneroController extends Controller
         return view('generos.edit', compact('genero'));
     }
 
-    
+    /**
+     * Remove um gênero do banco de dados.
+     */
     public function destroy(Genero $genero)
     {
         $genero->delete();
@@ -72,7 +74,6 @@ class GeneroController extends Controller
         return redirect()->route('generos.index')
             ->with('success', 'Gênero cadastrado com sucesso!');
     }
-
 
     /**
      * Atualiza um gênero existente no banco de dados.
