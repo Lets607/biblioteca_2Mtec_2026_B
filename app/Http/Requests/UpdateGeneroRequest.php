@@ -5,6 +5,10 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+
+/**
+ * Validação para atualização de um gênero existente.
+ */
 class UpdateGeneroRequest extends FormRequest
 {
     /**
@@ -34,6 +38,10 @@ class UpdateGeneroRequest extends FormRequest
         ];
     }
 
+
+    /**
+     * Retorna as mensagens personalizadas de erro de validação.
+     */
     public function messages(): array
     {
         return [
@@ -45,6 +53,10 @@ class UpdateGeneroRequest extends FormRequest
         ];
     }
 
+
+    /**
+     * Retorna os nomes amigáveis dos atributos para as mensagens de erro.
+     */
     public function attributes(): array
     {
         return [

@@ -5,6 +5,10 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
+
+/**
+ * Validação para criação de um novo gênero.
+ */
 class StoreGeneroRequest extends FormRequest
 {
     /**
@@ -27,6 +31,10 @@ class StoreGeneroRequest extends FormRequest
         ];
     }
 
+
+    /**
+     * Retorna as mensagens personalizadas de erro de validação.
+     */
     public function messages(): array
     {
         return [
@@ -38,6 +46,10 @@ class StoreGeneroRequest extends FormRequest
         ];
     }
 
+
+    /**
+     * Retorna os nomes amigáveis dos atributos para as mensagens de erro.
+     */
     public function attributes(): array
     {
         return [

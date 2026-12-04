@@ -49,13 +49,7 @@ class GeneroController extends Controller
         return view('generos.edit', compact('genero'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy(Genero $genero)
     {
         $genero->delete();
@@ -65,6 +59,9 @@ class GeneroController extends Controller
             ->with('success', 'Gênero excluído com sucesso.');
     }
 
+    /**
+     * Armazena um novo gênero no banco de dados.
+     */
     public function store(StoreGeneroRequest $request)
     {
 
@@ -76,6 +73,10 @@ class GeneroController extends Controller
             ->with('success', 'Gênero cadastrado com sucesso!');
     }
 
+
+    /**
+     * Atualiza um gênero existente no banco de dados.
+     */
     public function update(UpdateGeneroRequest $request, Genero $genero) // ou $id, conforme criado na issue #31
     {
         $dados = $request->validated();
