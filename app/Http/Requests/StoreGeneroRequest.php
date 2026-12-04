@@ -12,7 +12,7 @@ class StoreGeneroRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,26 @@ class StoreGeneroRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'GNRNOME' => ['required', 'string', 'min:3', 'max:30', 'unique:GENEROS,GNRNOME'],
+        ];
+    }
+    
+    public function messages(): array
+    {
+        return [
+            'GNRNOME.required' => 'O campo :attribute é obrigatório.',
+            'GNRNOME.string'   => 'O campo :attribute deve ser um texto válido.',
+            'GNRNOME.min'      => 'O campo :attribute deve ter no mínimo :min caracteres.',
+            'GNRNOME.max'      => 'O campo :attribute deve ter no máximo :max caracteres.',
+            'GNRNOME.unique'   => 'Já existe um registro cadastrado com este :attribute.',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'GNRNOME' => 'nome do gênero',
         ];
     }
 }
+
