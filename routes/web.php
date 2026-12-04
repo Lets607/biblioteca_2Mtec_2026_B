@@ -4,6 +4,9 @@ use App\Http\Controllers\AuditoriaController;
 use App\Http\Controllers\EmprestimoController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GeneroController;
+
+Route::resource('generos', GeneroController::class);
 
 Route::get('/', function () {
     return view('welcome');
