@@ -1,10 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuditoriaController;
+use App\Http\Controllers\AutorController;
 use App\Http\Controllers\EmprestimoController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AutorController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,5 +32,3 @@ Route::get('/relatorios/mais-emprestados/pdf', [RelatorioController::class, 'mai
 require __DIR__.'/auth.php';
 
 Route::post('/emprestimos/{id}/renovar', [EmprestimoController::class, 'renovar'])->name('emprestimos.renovar');
-
-

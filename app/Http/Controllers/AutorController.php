@@ -5,6 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\Autor;
 use Illuminate\Http\Request;
 
+/**
+ * Controlador responsável pelo gerenciamento dos autores.
+ *
+ * Ele realiza operações de listagem, cadastro, consulta,
+ * edição e exclusão de autores.
+ */
 class AutorController extends Controller
 {
     /**
@@ -25,10 +31,9 @@ class AutorController extends Controller
     }
 
     /**
-    *Redireciona para a listagem de autores,
-    *informando que o formulário de cadastro não está disponível.
+     *Redireciona para a listagem de autores,
+     *informando que o formulário de cadastro não está disponível.
      */
-
     public function create()
     {
         return redirect()->route('autores.index')
@@ -41,7 +46,7 @@ class AutorController extends Controller
      */
     public function store(Request $request)
     {
-         $dados = $request->validate([
+        $dados = $request->validate([
             'AUTNOME' => 'required|string|max:150',
             'AUTPSEUDONIMO' => 'nullable|string|max:150',
             'AUTBIOGRAFIA' => 'nullable|string',
@@ -60,7 +65,7 @@ class AutorController extends Controller
     public function show(Autor $autor)
     {
         return redirect()->route('autores.index')
-            ->with('mensagem', 'Autor encontrado: ' . $autor->AUTNOME);
+            ->with('mensagem', 'Autor encontrado: '.$autor->AUTNOME);
     }
 
     /**
@@ -69,7 +74,7 @@ class AutorController extends Controller
     public function edit(Autor $autor)
     {
         return redirect()->route('autores.index')
-            ->with('mensagem', 'Autor selecionado para edição: ' . $autor->AUTNOME);
+            ->with('mensagem', 'Autor selecionado para edição: '.$autor->AUTNOME);
     }
 
     /**
